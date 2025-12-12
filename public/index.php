@@ -1,3 +1,38 @@
+:
+<?php
+// Load configuration and router
+
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../core/Router.php';
+require_once __DIR__ . '/../core/Controller.php';
+require_once __DIR__ . '/../core/Model.php';
+require_once __DIR__ . '/../app/controllers/AuthController.php';
+require_once __DIR__ . '/../app/controllers/HomeController.php';
+
+$fullUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+$basePath = '/AdminLTE/public';
+$path = preg_replace('#^' . $basePath . '#', '', $fullUri);
+
+if ($path === '' || $path === false) {
+    $path = '/';
+}
+
+$router = new Router();
+
+try {
+    $router->dispatch($_SERVER['REQUEST_METHOD'], $path);
+    exit;
+} catch (Exception $e) {
+    if ($e->getCode() !== 404) {
+        echo "<h2>Error:</h2>";
+        echo $e->getMessage();
+        exit;
+    }
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,15 +253,15 @@
             <section class="hero">
                 <h1>Transform Your Business Management</h1>
                 <p>Streamline your operations, manage your finances, and grow your business with our comprehensive CRM solution designed for modern businesses.</p>
-                
-                <div class="cta-buttons">
-                    <a href="/login" class="btn btn-primary">
-                        <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i> Sign In
-                    </a>
-                    <a href="/register" class="btn btn-secondary">
-                        <i class="fas fa-user-plus" style="margin-right: 8px;"></i> Create Account
-                    </a>
-                </div>
+                            
+            <div class="cta-buttons">
+                <a href="/AdminLTE/public/login" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i> Sign In
+                </a>
+                <a href="/AdminLTE/public/register" class="btn btn-secondary">
+                    <i class="fas fa-user-plus" style="margin-right: 8px;"></i> Create Account
+                </a>
+            </div>
             </section>
 
             <div class="features">
